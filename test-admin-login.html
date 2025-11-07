@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Admin Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container" style="padding: 2rem;">
+        <h1>Test - Admin Login</h1>
+        
+        <!-- Login Form -->
+        <div class="admin-login" id="adminLogin">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-lock"></i>
+                    <h2>Acceso Administrativo</h2>
+                    <p>Ingresa tu contraseña para continuar</p>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="adminPassword">Contraseña de Administrador</label>
+                        <div class="password-input">
+                            <input type="password" id="adminPassword" name="adminPassword" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword()">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Ingresar
+                    </button>
+                </form>
+                <div class="login-info">
+                    <p><i class="fas fa-info-circle"></i> Contraseña: <strong>dulcevipe2024</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Content -->
+        <div class="admin-content" id="adminContent" style="display: none;">
+            <div class="admin-header">
+                <h2>¡Login Exitoso!</h2>
+                <p>El botón de login está funcionando correctamente.</p>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('adminPassword');
+            const toggleBtn = document.querySelector('.toggle-password i');
+            
+            if (passwordInput && toggleBtn) {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    toggleBtn.className = 'fas fa-eye-slash';
+                } else {
+                    passwordInput.type = 'password';
+                    toggleBtn.className = 'fas fa-eye';
+                }
+            }
+        }
+
+        function logout() {
+            document.getElementById('adminLogin').style.display = 'block';
+            document.getElementById('adminContent').style.display = 'none';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        // Login handler
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            console.log('Login form submitted');
+            
+            const password = document.getElementById('adminPassword').value;
+            console.log('Password entered:', password);
+            
+            if (password === 'dulcevipe2024') {
+                console.log('Password correct!');
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminContent').style.display = 'block';
+            } else {
+                console.log('Password incorrect');
+                alert('Contraseña incorrecta');
+            }
+        });
+    </script>
+</body>
+</html>

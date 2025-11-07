@@ -1,0 +1,89 @@
+═══════════════════════════════════════════════════════════
+    DULCEVIPE - INSTRUCCIONES PARA ABRIR EL SITIO WEB
+═══════════════════════════════════════════════════════════
+
+📋 CÓMO ABRIR EL SITIO LOCALMENTE:
+═══════════════════════════════════════════════════════════
+
+1. OPCIÓN SIMPLE (Doble Click):
+   ✓ Busca el archivo "index.html" en la carpeta
+   ✓ Haz doble click sobre él
+   ✓ Se abrirá automáticamente en tu navegador predeterminado
+
+2. OPCIÓN ALTERNATIVA (Click Derecho):
+   ✓ Click derecho sobre "index.html"
+   ✓ Selecciona "Abrir con"
+   ✓ Elige tu navegador favorito (Chrome, Firefox, Edge, etc.)
+
+3. OPCIÓN DESDE EL NAVEGADOR:
+   ✓ Abre tu navegador web
+   ✓ Presiona Ctrl + O (o Cmd + O en Mac)
+   ✓ Busca y selecciona el archivo "index.html"
+   ✓ Click en "Abrir"
+
+
+📋 NAVEGACIÓN DEL SITIO:
+═══════════════════════════════════════════════════════════
+
+🏠 INICIO (index.html)
+   - Página principal con slider de imágenes
+   - Productos destacados
+   - Información general
+
+🛍️ PRODUCTOS (productos.html)
+   - Catálogo completo de productos
+   - Click en cualquier producto para ver detalles
+   - Filtros por categoría
+
+👁️ DETALLES DE PRODUCTO (producto-detalle.html)
+   - Se abre al hacer click en un producto
+   - Muestra todos los sabores disponibles
+   - Botones de contacto directo
+
+📞 CONTACTO (contacto.html)
+   - Formulario para hacer pedidos
+   - Información de contacto
+   - Redes sociales
+
+🔐 ADMIN (admin.html)
+   - Panel de administración
+   - Contraseñas: dulcevipe2024, admin, o test
+   - Gestión de productos y pedidos
+
+
+📋 PARA SUBIR A GITHUB:
+═══════════════════════════════════════════════════════════
+
+1. Crea un repositorio en GitHub
+2. Sube todos los archivos del proyecto
+3. Ve a Settings > Pages
+4. Selecciona rama "main" y carpeta "root"
+5. Guarda y espera unos minutos
+6. Tu sitio estará en: https://[tu-usuario].github.io/[nombre-repo]/
+
+
+📋 ARCHIVOS IMPORTANTES:
+═══════════════════════════════════════════════════════════
+
+✓ index.html              - Página de inicio (ABRIR ESTE)
+✓ productos.html          - Catálogo de productos
+✓ producto-detalle.html   - Detalles con sabores
+✓ contacto.html           - Formulario de contacto
+✓ admin.html              - Panel de administración
+✓ styles.css              - Estilos principales
+✓ script.js               - Funcionalidad principal
+
+
+📋 CONTACTO DULCEVIPE:
+═══════════════════════════════════════════════════════════
+
+📱 Teléfono: 67219778 - 74135860
+📧 Email: choqueandrea1602@gmail.com
+📘 Facebook: facebook.com/share/1QHrqKQ5Kx/
+📸 Instagram: @_dulcevipe_
+🎵 TikTok: @_dulcevipe_
+
+
+═══════════════════════════════════════════════════════════
+    ¡LISTO! AHORA PUEDES ABRIR index.html
+═══════════════════════════════════════════════════════════

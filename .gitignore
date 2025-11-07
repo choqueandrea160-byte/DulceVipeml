@@ -1,0 +1,33 @@
+# Archivos de prueba (excepto test-responsive.html que es útil)
+test-*.html
+!test-responsive.html
+test-*.js
+test-*.css
+
+# Archivos temporales
+*.tmp
+*.bak
+*.swp
+*~
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Carpetas de IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencias (si usas npm en el futuro)
+node_modules/
+package-lock.json
+
+# Archivos de configuración local
+.env
+.env.local

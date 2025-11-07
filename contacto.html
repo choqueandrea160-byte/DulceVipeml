@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - DulceVipe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="logo.jpg" alt="DulceVipe - Repostería Artesanal" class="logo-img">
+                    </a>
+                </div>
+                <div class="nav-center">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">Inicio</a></li>
+                        <li><a href="productos.html" class="nav-link">Productos</a></li>
+                        <li><a href="contacto.html" class="nav-link active">Contacto</a></li>
+                        <li><a href="admin.html" class="nav-link admin-link">Admin</a></li>
+                    </ul>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="nav-social">
+                    <a href="https://www.facebook.com/share/1QHrqKQ5Kx/" target="_blank" class="social-icon"
+                        title="Síguenos en Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="contact-hero-slider">
+            <div class="contact-hero-slide active" data-bg="contact1">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="contact-hero-slide" data-bg="contact2">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="contact-hero-slide" data-bg="contact3">
+                <div class="hero-overlay"></div>
+            </div>
+        </div>
+        <div class="contact-hero-content">
+            <h1>Realizar Pedido</h1>
+            <p>Completa el formulario y nos pondremos en contacto contigo</p>
+        </div>
+        <div class="contact-hero-indicators">
+            <span class="contact-indicator active" data-slide="0"></span>
+            <span class="contact-indicator" data-slide="1"></span>
+            <span class="contact-indicator" data-slide="2"></span>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Información de Contacto</h2>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>67219778 - 74135860</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>dulcevipe@.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Ubicación</h4>
+                            <p>Oruro, Bolivia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horarios de Atención</h4>
+                            <p>Lunes a Sábado: 9:00 AM - 8:00 PM<br>
+                                Domingo: 10:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="social-contact">
+                        <h4>Síguenos en Redes Sociales</h4>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/share/1QHrqKQ5Kx/" target="_blank"><i
+                                    class="fab fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/_dulcevipe_?igsh=NnY4ODF5ZGhrNDBq" target="_blank"><i
+                                    class="fab fa-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@_dulcevipe_?_r=1&_t=ZM-910o2hygPXQ" target="_blank"><i
+                                    class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <h2>Formulario de Pedido</h2>
+                    <form class="contact-form" id="orderForm">
+                        <div class="form-group">
+                            <label for="customerName">Nombre Completo *</label>
+                            <input type="text" id="customerName" name="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Teléfono *</label>
+                            <input type="tel" id="customerPhone" name="customerPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerEmail">Email (Opcional)</label>
+                            <input type="email" id="customerEmail" name="customerEmail">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerAddress">Dirección de Entrega *</label>
+                            <textarea id="customerAddress" name="customerAddress" required
+                                placeholder="Incluye referencias para facilitar la entrega"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderDetails">Detalles del Pedido *</label>
+                            <textarea id="orderDetails" name="orderDetails"
+                                placeholder="Especifica los productos que deseas, cantidades y sabores. Ejemplo: 1 Torta de Chocolate (sabor chocolate negro), 6 Galletas decoradas (sabor vainilla)"
+                                required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="deliveryDate">Fecha de Entrega *</label>
+                                <input type="date" id="deliveryDate" name="deliveryDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="deliveryTime">Hora Preferida</label>
+                                <select id="deliveryTime" name="deliveryTime">
+                                    <option value="">Seleccionar hora</option>
+                                    <option value="morning">Mañana (8:00 - 12:00)</option>
+                                    <option value="afternoon">Tarde (12:00 - 18:00)</option>
+                                    <option value="evening">Noche (18:00 - 20:00)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="specialRequests">Solicitudes Especiales</label>
+                            <textarea id="specialRequests" name="specialRequests"
+                                placeholder="Alguna decoración especial, mensaje personalizado, etc."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Enviar Pedido
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Preview -->
+    <section class="featured-products-contact">
+        <div class="container">
+            <h2>Nuestros Productos Más Populares</h2>
+            <p>Mientras realizas tu pedido, echa un vistazo a nuestras especialidades</p>
+
+            <div class="featured-horizontal-grid">
+                <div class="featured-horizontal-card">
+                    <div class="featured-horizontal-image">
+                        <img src="torta1.webp" alt="Torta Especial DulceVipe" loading="lazy">
+                    </div>
+                    <div class="featured-horizontal-content">
+                        <h3>Tortas Artesanales</h3>
+                        <p class="featured-price">Desde Bs. 100.00</p>
+                        <p class="featured-description">Nuestras tortas artesanales son elaboradas con ingredientes
+                            frescos y de la más alta calidad. Perfectas para celebraciones familiares, cumpleaños y
+                            ocasiones especiales. Disponibles en múltiples sabores y tamaños.</p>
+                        <div class="featured-highlights">
+                            <span class="highlight">✨ Ingredientes frescos</span>
+                            <span class="highlight">🎂 Múltiples sabores</span>
+                            <span class="highlight">👨‍🍳 Hechas a mano</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="featured-horizontal-card">
+                    <div class="featured-horizontal-image">
+                        <img src="tortaa.jpg" alt="Torta Premium DulceVipe" loading="lazy">
+                    </div>
+                    <div class="featured-horizontal-content">
+                        <h3>Tortas Premium</h3>
+                        <p class="featured-price">Desde Bs. 150.00</p>
+                        <p class="featured-description">Nuestras tortas premium son creaciones únicas con decoraciones
+                            elaboradas y sabores gourmet. Ideales para eventos importantes, bodas y celebraciones
+                            elegantes. Cada torta es una obra de arte comestible.</p>
+                        <div class="featured-highlights">
+                            <span class="highlight">👑 Calidad premium</span>
+                            <span class="highlight">🎨 Decoración artística</span>
+                            <span class="highlight">🌟 Sabores únicos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="featured-horizontal-card">
+                    <div class="featured-horizontal-image">
+                        <img src="5.jpg" alt="Postres Especiales DulceVipe" loading="lazy">
+                    </div>
+                    <div class="featured-horizontal-content">
+                        <h3>Postres Especiales</h3>
+                        <p class="featured-price">Desde Bs. 45.00</p>
+                        <p class="featured-description">Una variedad de postres únicos que incluyen queques, cookies,
+                            empanadas dulces y postres fríos. Perfectos para acompañar el café, meriendas o como regalo
+                            especial. Cada postre tiene su toque distintivo.</p>
+                        <div class="featured-highlights">
+                            <span class="highlight">🍪 Gran variedad</span>
+                            <span class="highlight">☕ Perfectos con café</span>
+                            <span class="highlight">🎁 Ideales de regalo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-products-grid" id="featuredProducts">
+                <!-- Products will be loaded here -->
+            </div>
+
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="productos.html" class="cta-button">
+                    <i class="fas fa-eye"></i>
+                    Ver Todos los Productos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo.jpg" alt="DulceVipe" class="footer-logo-img">
+                    </div>
+                    <p>Los mejores postres artesanales de Bolivia</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-phone"></i> 67219778 - 74135860</p>
+                    <p><i class="fas fa-envelope"></i> dulcevipe@.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1QHrqKQ5Kx/" target="_blank"><i
+                                class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/_dulcevipe_?igsh=NnY4ODF5ZGhrNDBq" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@_dulcevipe_?_r=1&_t=ZM-910o2hygPXQ" target="_blank"><i
+                                class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DulceVipe. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="navigation-fix.js"></script>
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+            displayFeaturedProducts();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('deliveryDate').setAttribute('min', today);
+        });
+    </script>
+</body>
+
+</html>

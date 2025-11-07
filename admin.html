@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración - DulceVipe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="logo.jpg" alt="DulceVipe - Repostería Artesanal" class="logo-img">
+                    </a>
+                </div>
+                <div class="nav-center">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">Inicio</a></li>
+                        <li><a href="productos.html" class="nav-link">Productos</a></li>
+                        <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+                        <li><a href="admin.html" class="nav-link admin-link active">Admin</a></li>
+                    </ul>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="nav-social">
+                    <a href="https://www.facebook.com/share/1QHrqKQ5Kx/" target="_blank" class="social-icon"
+                        title="Síguenos en Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Admin Hero Section -->
+    <section class="admin-hero">
+        <div class="admin-hero-slider">
+            <div class="admin-hero-slide active" data-bg="admin1">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="admin-hero-slide" data-bg="admin2">
+                <div class="hero-overlay"></div>
+            </div>
+        </div>
+        <div class="admin-hero-content">
+            <h1>Panel de Administración</h1>
+            <p>Gestiona productos y pedidos de DulceVipe</p>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section class="admin-panel">
+        <div class="container">
+            <!-- Login Form -->
+            <div class="admin-login" id="adminLogin">
+                <div class="login-card">
+                    <div class="login-header">
+                        <i class="fas fa-lock"></i>
+                        <h2>Acceso Administrativo</h2>
+                        <p>Ingresa tu contraseña para continuar</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="adminPassword">Contraseña de Administrador</label>
+                            <div class="password-input">
+                                <input type="password" id="adminPassword" name="adminPassword" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword()">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Ingresar
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- Admin Content -->
+            <div class="admin-content" id="adminContent" style="display: none;">
+                <div class="admin-header">
+                    <h2>Bienvenido, Administrador</h2>
+                    <div class="admin-header-actions">
+                        <button class="notifications-btn" onclick="toggleNotifications()" style="position: relative;">
+                            <i class="fas fa-bell"></i>
+                            Notificaciones
+                            <span id="notificationBadge" class="notification-badge" style="display: none;">0</span>
+                        </button>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Notifications Panel -->
+                <div class="admin-notifications" id="notificationsPanel" style="display: none;">
+                    <h3>
+                        <i class="fas fa-bell"></i>
+                        Notificaciones Recientes
+                        <button onclick="markAllAsRead()" class="mark-all-read-btn" style="float: right; font-size: 0.8rem; padding: 0.25rem 0.75rem;">
+                            Marcar todas como leídas
+                        </button>
+                    </h3>
+                    <div id="notificationsList">
+                        <!-- Notifications will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-box"></i>
+                        <div>
+                            <h3 id="totalProducts">0</h3>
+                            <p>Productos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div>
+                            <h3 id="totalOrders">0</h3>
+                            <p>Pedidos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <h3 id="featuredProducts">0</h3>
+                            <p>Destacados</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="products">
+                        <i class="fas fa-box"></i>
+                        Gestionar Productos
+                    </button>
+                    <button class="tab-btn" data-tab="orders">
+                        <i class="fas fa-list-alt"></i>
+                        Ver Pedidos
+                    </button>
+                </div>
+
+                <!-- Products Tab -->
+                <div class="tab-content" id="productsTab">
+                    <div class="tab-header">
+                        <h3>Gestionar Productos</h3>
+                        <button class="add-product-btn" onclick="showAddProductForm()">
+                            <i class="fas fa-plus"></i>
+                            Agregar Producto
+                        </button>
+                    </div>
+
+                    <form id="productForm" class="product-form" style="display: none;">
+                        <div class="form-header">
+                            <h4 id="formTitle">Agregar Nuevo Producto</h4>
+                            <button type="button" class="close-form-btn" onclick="hideProductForm()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <input type="hidden" id="productId" name="productId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productName">Nombre del Producto *</label>
+                                <input type="text" id="productName" name="productName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productCategory">Categoría *</label>
+                                <select id="productCategory" name="productCategory" required>
+                                    <option value="">Seleccionar categoría</option>
+                                    <option value="tortas">Tortas</option>
+                                    <option value="queques">Queques</option>
+                                    <option value="galletas">Galletas</option>
+                                    <option value="empanadas">Empanadas</option>
+                                    <option value="cromball">Cromball</option>
+                                    <option value="cookies">Cookies</option>
+                                    <option value="frios">Postres Fríos</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productPrice">Precio (Bs.) *</label>
+                                <input type="number" id="productPrice" name="productPrice" step="0.01" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productFlavors">Sabores Disponibles</label>
+                                <input type="text" id="productFlavors" name="productFlavors"
+                                    placeholder="Separar con comas">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="productDescription">Descripción</label>
+                            <textarea id="productDescription" name="productDescription"
+                                placeholder="Describe el producto..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="productFeatured" name="productFeatured">
+                                <span class="checkmark"></span>
+                                Producto destacado
+                            </label>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="saveProductBtn" class="submit-btn">
+                                <i class="fas fa-save"></i>
+                                Guardar Producto
+                            </button>
+                            <button type="button" class="cancel-btn" onclick="hideProductForm()">
+                                <i class="fas fa-times"></i>
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="products-list">
+                        <div class="list-header">
+                            <h4>Productos Existentes</h4>
+                            <div class="search-box">
+                                <input type="text" id="productSearch" placeholder="Buscar productos...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+                        <div id="adminProductsList"></div>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="tab-content" id="ordersTab" style="display: none;">
+                    <div class="tab-header">
+                        <h3>Pedidos Recibidos</h3>
+                        <div class="orders-filter">
+                            <select id="orderFilter">
+                                <option value="all">Todos los pedidos</option>
+                                <option value="today">Hoy</option>
+                                <option value="week">Esta semana</option>
+                                <option value="month">Este mes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="ordersList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo.jpg" alt="DulceVipe" class="footer-logo-img">
+                    </div>
+                    <p>Los mejores postres artesanales de Bolivia</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-phone"></i> 67219778 - 74135860 </p>
+                    <p><i class="fas fa-envelope"></i> dulcevipe@.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1QHrqKQ5Kx/" target="_blank"><i
+                                class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/_dulcevipe_?igsh=NnY4ODF5ZGhrNDBq" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@_dulcevipe_?_r=1&_t=ZM-910o2hygPXQ" target="_blank"><i
+                                class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DulceVipe. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="navigation-fix.js"></script>
+    <script>
+        // Admin page specific functions
+        function togglePassword() {
+            const passwordInput = document.getElementById('adminPassword');
+            const toggleBtn = document.querySelector('.toggle-password i');
+
+            if (passwordInput && toggleBtn) {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    toggleBtn.className = 'fas fa-eye-slash';
+                } else {
+                    passwordInput.type = 'password';
+                    toggleBtn.className = 'fas fa-eye';
+                }
+            }
+        }
+
+        function logout() {
+            console.log('Logging out...');
+            document.getElementById('adminLogin').style.display = 'block';
+            document.getElementById('adminContent').style.display = 'none';
+            document.getElementById('adminPassword').value = '';
+            sessionStorage.removeItem('adminLoggedIn');
+        }
+
+
+
+        function showAddProductForm() {
+            document.getElementById('productForm').style.display = 'block';
+            document.getElementById('formTitle').textContent = 'Agregar Nuevo Producto';
+            document.getElementById('saveProductBtn').innerHTML = '<i class="fas fa-save"></i> Guardar Producto';
+        }
+
+        function hideProductForm() {
+            document.getElementById('productForm').style.display = 'none';
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+        }
+
+        function updateStats() {
+            const products = db.getProducts();
+            const orders = db.getOrders();
+            const featured = products.filter(p => p.featured);
+
+            document.getElementById('totalProducts').textContent = products.length;
+            document.getElementById('totalOrders').textContent = orders.length;
+            document.getElementById('featuredProducts').textContent = featured.length;
+        }
+
+        // Initialize admin page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if already logged in (for demo purposes)
+            const isLoggedIn = sessionStorage.getItem('adminLoggedIn');
+            if (isLoggedIn) {
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminContent').style.display = 'block';
+                loadAdminProducts();
+                loadOrders();
+                updateStats();
+            }
+        });
+
+        // Simple and direct admin login
+        function handleAdminLogin() {
+            const form = document.getElementById('loginForm');
+            const passwordInput = document.getElementById('adminPassword');
+            const loginDiv = document.getElementById('adminLogin');
+            const contentDiv = document.getElementById('adminContent');
+
+            if (!form || !passwordInput || !loginDiv || !contentDiv) {
+                console.error('Required elements not found');
+                return;
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const password = passwordInput.value.trim();
+                console.log('Login attempt with password:', password);
+
+                if (password === 'dulcevipe2024' || password === 'admin' || password === 'test') {
+                    console.log('Login successful!');
+
+                    // Hide login form
+                    loginDiv.style.display = 'none';
+
+                    // Show admin content
+                    contentDiv.style.display = 'block';
+
+                    // Save login state
+                    sessionStorage.setItem('adminLoggedIn', 'true');
+
+                    // Try to load admin functions
+                    try {
+                        if (typeof loadAdminProducts === 'function') loadAdminProducts();
+                        if (typeof loadOrders === 'function') loadOrders();
+                        if (typeof updateStats === 'function') updateStats();
+                    } catch (error) {
+                        console.log('Admin functions not available:', error);
+                    }
+                } else {
+                    console.log('Password incorrect');
+                    alert('Contraseña incorrecta. Contacta al administrador para obtener acceso.');
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            });
+        }
+
+        // Notifications functions
+        function toggleNotifications() {
+            const panel = document.getElementById('notificationsPanel');
+            if (panel.style.display === 'none') {
+                panel.style.display = 'block';
+                loadNotifications();
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        function loadNotifications() {
+            try {
+                const notifications = JSON.parse(localStorage.getItem('adminNotifications') || '[]');
+                const notificationsList = document.getElementById('notificationsList');
+                
+                if (notifications.length === 0) {
+                    notificationsList.innerHTML = '<p style="text-align: center; color: #666; padding: 2rem;">No hay notificaciones</p>';
+                    return;
+                }
+
+                notificationsList.innerHTML = notifications.map(notification => `
+                    <div class="notification-item ${notification.read ? '' : 'unread'}" data-id="${notification.id}">
+                        <div class="notification-meta">
+                            <i class="fas fa-clock"></i>
+                            ${new Date(notification.timestamp).toLocaleString()}
+                            ${notification.read ? '' : '<span style="color: #ffc107; font-weight: bold;"> • NUEVO</span>'}
+                        </div>
+                        <div class="notification-message">${notification.message}</div>
+                        <div class="notification-actions-inline">
+                            ${!notification.read ? `<button class="notification-btn mark-read-btn" onclick="markAsRead(${notification.id})">Marcar como leída</button>` : ''}
+                            <button class="notification-btn view-order-btn" onclick="viewOrderDetails('${notification.orderId}')">Ver Pedido</button>
+                            <button class="notification-btn" style="background: #25D366;" onclick="contactCustomer('${notification.order.customerPhone}', '${notification.order.customerName}')">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                updateNotificationBadge();
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+            }
+        }
+
+        function markAsRead(notificationId) {
+            try {
+                let notifications = JSON.parse(localStorage.getItem('adminNotifications') || '[]');
+                notifications = notifications.map(n => 
+                    n.id === notificationId ? { ...n, read: true } : n
+                );
+                localStorage.setItem('adminNotifications', JSON.stringify(notifications));
+                loadNotifications();
+            } catch (error) {
+                console.error('Error marking notification as read:', error);
+            }
+        }
+
+        function markAllAsRead() {
+            try {
+                let notifications = JSON.parse(localStorage.getItem('adminNotifications') || '[]');
+                notifications = notifications.map(n => ({ ...n, read: true }));
+                localStorage.setItem('adminNotifications', JSON.stringify(notifications));
+                loadNotifications();
+            } catch (error) {
+                console.error('Error marking all notifications as read:', error);
+            }
+        }
+
+        function viewOrderDetails(orderId) {
+            // Switch to orders tab and highlight the specific order
+            const ordersTab = document.querySelector('[data-tab="orders"]');
+            if (ordersTab) {
+                ordersTab.click();
+                setTimeout(() => {
+                    const orderElement = document.querySelector(`[data-order-id="${orderId}"]`);
+                    if (orderElement) {
+                        orderElement.scrollIntoView({ behavior: 'smooth' });
+                        orderElement.style.background = '#fff3cd';
+                        setTimeout(() => {
+                            orderElement.style.background = '';
+                        }, 3000);
+                    }
+                }, 500);
+            }
+        }
+
+        function contactCustomer(phone, name) {
+            const message = `Hola ${name}, gracias por tu pedido en DulceVipe. Te contactamos para confirmar los detalles.`;
+            const whatsappUrl = `https://wa.me/591${phone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function updateNotificationBadge() {
+            try {
+                const notifications = JSON.parse(localStorage.getItem('adminNotifications') || '[]');
+                const unreadCount = notifications.filter(n => !n.read).length;
+                
+                const badge = document.getElementById('notificationBadge');
+                if (badge) {
+                    badge.textContent = unreadCount;
+                    badge.style.display = unreadCount > 0 ? 'block' : 'none';
+                }
+            } catch (error) {
+                console.error('Error updating notification badge:', error);
+            }
+        }
+
+        // Initialize login when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Admin page loaded');
+            handleAdminLogin();
+
+            // Check if already logged in
+            const isLoggedIn = sessionStorage.getItem('adminLoggedIn');
+            if (isLoggedIn === 'true') {
+                console.log('Already logged in, showing admin content');
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminContent').style.display = 'block';
+                updateNotificationBadge();
+            }
+        });
+    </script>
+</body>
+
+</html>

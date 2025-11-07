@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles del Producto - DulceVipe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="producto-detalle.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="logo.jpg" alt="DulceVipe - Repostería Artesanal" class="logo-img">
+                    </a>
+                </div>
+                <div class="nav-center">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">Inicio</a></li>
+                        <li><a href="productos.html" class="nav-link active">Productos</a></li>
+                        <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+                        <li><a href="admin.html" class="nav-link admin-link">Admin</a></li>
+                    </ul>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="nav-social">
+                    <a href="https://www.facebook.com/share/1QHrqKQ5Kx/" target="_blank" class="social-icon"
+                        title="Síguenos en Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Product Detail Hero -->
+    <section class="product-detail-hero">
+        <div class="product-detail-hero-content">
+            <div class="breadcrumb">
+                <a href="index.html">Inicio</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="productos.html">Productos</a>
+                <i class="fas fa-chevron-right"></i>
+                <span id="productBreadcrumb">Producto</span>
+            </div>
+            <h1 id="productDetailTitle">Cargando producto...</h1>
+            <p id="productDetailSubtitle">Descubre todas las variedades disponibles</p>
+        </div>
+    </section>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="container">
+            <!-- Back Button -->
+            <div class="back-navigation">
+                <a href="productos.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Volver a Productos
+                </a>
+            </div>
+
+            <!-- Product Main Info -->
+            <div class="product-main-info" id="productMainInfo">
+                <!-- Content will be loaded here -->
+            </div>
+
+            <!-- Flavors Section -->
+            <div class="flavors-section">
+                <h2>
+                    <i class="fas fa-palette"></i>
+                    Sabores Disponibles
+                </h2>
+                <p>Elige entre nuestra deliciosa variedad de sabores</p>
+                
+                <div class="flavors-grid" id="flavorsGrid">
+                    <!-- Flavors will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Order Section -->
+            <div class="order-section">
+                <h2>
+                    <i class="fas fa-shopping-cart"></i>
+                    Realizar Pedido
+                </h2>
+                <p>¿Te interesa este producto? ¡Contáctanos para hacer tu pedido!</p>
+                
+                <div class="order-actions">
+                    <a href="contacto.html" class="order-btn primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Hacer Pedido
+                    </a>
+                    <a href="#" id="whatsappOrderBtn" class="order-btn whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp Directo
+                    </a>
+                    <a href="tel:67219778" class="order-btn phone">
+                        <i class="fas fa-phone"></i>
+                        Llamar Ahora
+                    </a>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2>
+                    <i class="fas fa-heart"></i>
+                    Productos Relacionados
+                </h2>
+                <div class="related-products-grid" id="relatedProductsGrid">
+                    <!-- Related products will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo.jpg" alt="DulceVipe" class="footer-logo-img">
+                    </div>
+                    <p>Los mejores postres artesanales de Bolivia</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-phone"></i> 67219778 - 74135860</p>
+                    <p><i class="fas fa-envelope"></i> choqueandrea1602@gmail.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1QHrqKQ5Kx/" target="_blank"><i
+                                class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/_dulcevipe_?igsh=NnY4ODF5ZGhrNDBq" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@_dulcevipe_?_r=1&_t=ZM-910o2hygPXQ" target="_blank"><i
+                                class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DulceVipe. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="navigation-fix.js"></script>
+    <script src="producto-detalle.js"></script>
+</body>
+
+</html>

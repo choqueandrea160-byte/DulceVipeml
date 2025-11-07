@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - DulceVipe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="logo.jpg" alt="DulceVipe - Repostería Artesanal" class="logo-img">
+                    </a>
+                </div>
+                <div class="nav-center">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">Inicio</a></li>
+                        <li><a href="productos.html" class="nav-link active">Productos</a></li>
+                        <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+                        <li><a href="admin.html" class="nav-link admin-link">Admin</a></li>
+                    </ul>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="nav-social">
+                    <a href="https://www.facebook.com/share/1QHrqKQ5Kx/" target="_blank" class="social-icon"
+                        title="Síguenos en Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="products-hero">
+        <div class="products-hero-slider">
+            <div class="products-hero-slide active" data-bg="products1">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="products-hero-slide" data-bg="products2">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="products-hero-slide" data-bg="products3">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="products-hero-slide" data-bg="products4">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="products-hero-slide" data-bg="products5">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="products-hero-slide" data-bg="products6">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="products-hero-slide" data-bg="products7">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="products-hero-slide" data-bg="products8">
+                <div class="hero-overlay"></div>
+            </div>
+        </div>
+        <div class="products-hero-content">
+            <h1>Nuestros Productos</h1>
+            <p>Descubre toda nuestra variedad de postres artesanales</p>
+        </div>
+        <div class="products-hero-indicators">
+            <span class="products-indicator active" data-slide="0"></span>
+            <span class="products-indicator" data-slide="1"></span>
+            <span class="products-indicator" data-slide="2"></span>
+            <span class="products-indicator" data-slide="3"></span>
+            <span class="products-indicator" data-slide="4"></span>
+            <span class="products-indicator" data-slide="5"></span>
+            <span class="products-indicator" data-slide="6"></span>
+            <span class="products-indicator" data-slide="7"></span>
+        </div>
+        <div class="products-hero-controls">
+            <button class="products-hero-btn prev-btn" onclick="changeProductsSlide(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="products-hero-btn next-btn" onclick="changeProductsSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Featured Real Products -->
+    <section class="real-products-showcase">
+        <div class="container">
+            <h2>Nuestras Creaciones Especiales</h2>
+            <p>Algunas de nuestras tortas más populares, hechas con amor y los mejores ingredientes</p>
+            <div class="real-products-grid">
+                <div class="real-product-card">
+                    <div class="real-product-image">
+                        <img src="2.jpg" alt="Crumbl Cookis" loading="lazy">
+                        <div class="product-overlay">
+                            <div class="product-info">
+                                <h3>Crumbl Cookis</h3>
+                                <p>Bueno para compartir con la familia o amigos.</p>
+                                <span class="price">Bs. 15</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="real-product-card">
+                    <div class="real-product-image">
+                        <img src="3.jpg" alt="tortas" loading="lazy">
+                        <div class="product-overlay">
+                            <div class="product-info">
+                                <h3>Torta Grande</h3>
+                                <p>Ideal para eventos grandes como matrimonios y bautizos</p>
+                                <span class="price">Bs. 300</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section - Horizontal Layout -->
+    <section class="products-gallery-horizontal">
+        <div class="container">
+            <h2>Galería de Nuestros Productos</h2>
+            <p>Algunas de nuestras deliciosas creaciones que puedes disfrutar</p>
+
+            <div class="gallery-horizontal-grid">
+                <div class="gallery-horizontal-card">
+                    <div class="gallery-horizontal-image">
+                        <img src="selva.jpg" alt="Torta Especial DulceVipe" loading="lazy">
+                    </div>
+                    <div class="gallery-horizontal-content">
+                        <h3>Torta Especial</h3>
+                        <p class="gallery-price">Desde Bs. 160.00</p>
+                        <p class="gallery-description">Una de nuestras creaciones más populares, elaborada con
+                            ingredientes frescos y técnicas artesanales. Perfecta para celebraciones especiales, esta
+                            torta combina sabores únicos con una presentación elegante que sorprenderá a todos tus
+                            invitados.</p>
+                        <div class="sabores-section">
+                            <h4>Sabores Disponibles:</h4>
+                            <div class="sabores-list">
+                                <span class="sabor">🍓 Fresa</span>
+                                <span class="sabor">🍫 Selva Negra</span>
+                                <span class="sabor">🍋 De pisos</span>
+                                <span class="sabor">🥥 Tres leches</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-horizontal-card reverse">
+                    <div class="gallery-horizontal-image">
+                        <img src="simple.jpg" alt="Torta de Chocolate DulceVipe" loading="lazy">
+                    </div>
+                    <div class="gallery-horizontal-content">
+                        <h3>Tortas</h3>
+                        <p class="gallery-price">Desde Bs. 70</p>
+                        <p class="gallery-description">Deliciosa torta con cobertura de chocolate, preparada con cacao
+                            de primera calidad. Su textura húmeda y su intenso sabor a chocolate la convierten en la
+                            favorita de los amantes del cacao. Una experiencia chocolatera incomparable.</p>
+                        <div class="sabores-section">
+                            <h4>Sabores Disponibles:</h4>
+                            <div class="sabores-list">
+                                <span class="sabor">🍫 Chocolate</span>
+                                <span class="sabor">🥛 Vainilla</span>
+                                <span class="sabor">🍓 Frutilla</span>
+                                <span class="sabor">☕ Mas variedad</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-horizontal-card">
+                    <div class="gallery-horizontal-image">
+                        <img src="crumblcookis1.jpg" alt="Crumbl Cookies DulceVipe" loading="lazy">
+                    </div>
+                    <div class="gallery-horizontal-content">
+                        <h3>Crumbl Cookies</h3>
+                        <p class="gallery-price">Desde Bs. 12</p>
+                        <p class="gallery-description">Cookies estilo americano, suaves y deliciosas, inspiradas en las
+                            famosas Crumbl Cookies. Extra grandes, con bordes crujientes y centro suave. Cada cookie es
+                            horneada fresca y decorada artesanalmente para una experiencia única.</p>
+                        <div class="sabores-section">
+                            <h4>Sabores Disponibles:</h4>
+                            <div class="sabores-list">
+                                <span class="sabor">🍪 Chocolate Chip</span>
+                                <span class="sabor">🍫 Triple Chocolate</span>
+                                <span class="sabor">🍓 Red Velvet</span>
+                                <span class="sabor">🥜 Mantequilla de Maní</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-horizontal-card reverse">
+                    <div class="gallery-horizontal-image">
+                        <img src="deco.jpg" alt="Queque Especial DulceVipe" loading="lazy">
+                    </div>
+                    <div class="gallery-horizontal-content">
+                        <h3>Queques</h3>
+                        <p class="gallery-price">Desde Bs. 10</p>
+                        <p class="gallery-description">Queque húmedo con sabores únicos, preparado con recetas
+                            tradicionales y un toque moderno. Su textura esponjosa y su sabor intenso lo hacen perfecto
+                            para acompañar el té o café, o simplemente para disfrutar en cualquier momento del día.</p>
+                        <div class="sabores-section">
+                            <h4>Sabores Disponibles:</h4>
+                            <div class="sabores-list">
+                                <span class="sabor">🍋 Limón</span>
+                                <span class="sabor">🥕 Zanahoria</span>
+                                <span class="sabor">🍌 Plátano</span>
+                                <span class="sabor">🍊 Naranja</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-horizontal-card">
+                    <div class="gallery-horizontal-image">
+                        <img src="empanadas.jpg" alt="Empanadas Dulces DulceVipe" loading="lazy">
+                    </div>
+                    <div class="gallery-horizontal-content">
+                        <h3>Empanadas Dulces</h3>
+                        <p class="gallery-price">Desde Bs. 5</p>
+                        <p class="gallery-description">Empanadas horneadas con rellenos tradicionales, preparadas con
+                            masa artesanal y horneadas hasta obtener el dorado perfecto. Cada empanada está rellena
+                            generosamente con ingredientes de calidad, ofreciendo una explosión de sabor en cada bocado.
+                        </p>
+                        <div class="sabores-section">
+                            <h4>Sabores Disponibles:</h4>
+                            <div class="sabores-list">
+                                <span class="sabor">🍯 Dulce de Leche</span>
+                                <span class="sabor">🍎 Manzana</span>
+                                <span class="sabor">🧀 Queso</span>
+                                <span class="sabor">🍓 Mermelada de Fresa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Postres Especiales Section -->
+    <section class="postres-especiales">
+        <div class="container">
+            <h2>Nuestros Postres Fríos Especiales</h2>
+            <p>Deliciosos postres fríos perfectos para cualquier ocasión</p>
+
+            <div class="postres-horizontal-grid">
+                <div class="postre-horizontal-card">
+                    <div class="postre-horizontal-image">
+                        <img src="gelatina.jpg" alt="Gelatina Artesanal DulceVipe" loading="lazy">
+                    </div>
+                    <div class="postre-horizontal-content">
+                        <h3>Gelatina Artesanal</h3>
+                        <p class="postre-price">Desde Bs. 15</p>
+                        <p class="postre-description">Nuestras gelatinas artesanales son preparadas con frutas naturales
+                            y ingredientes frescos. Cada gelatina es cuidadosamente elaborada para obtener la textura
+                            perfecta y un sabor auténtico que deleitará tu paladar.</p>
+                        <div class="sabores-section">
+                            <h4>Variedad de Sabores:</h4>
+                            <div class="sabores-list">
+                                <span class="sabor">🍓 Fresa Natural</span>
+                                <span class="sabor">🍋 Limón Fresco</span>
+                                <span class="sabor">🍇 Uva Dulce</span>
+                                <span class="sabor">🥭 Mango Tropical</span>
+                                <span class="sabor">🍑 Cereza</span>
+                                <span class="sabor">🍊 Naranja</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="postre-horizontal-card reverse">
+                    <div class="postre-horizontal-image">
+                        <img src="carlota.jpg" alt="Carlota de Chocolate DulceVipe" loading="lazy">
+                    </div>
+                    <div class="postre-horizontal-content">
+                        <h3>Carlotas</h3>
+                        <p class="postre-price">Desde Bs. 30</p>
+                        <p class="postre-description">Nuestra elegante carlota de chocolate es una creación sofisticada
+                            con capas de bizcocho suave y crema de chocolate. Un postre que combina texturas y sabores
+                            intensos para una experiencia gastronómica única.</p>
+                        <div class="sabores-section">
+                            <h4>Variedad de Sabores:</h4>
+                            <div class="sabores-list">
+                                <span class="sabor">🍋 Limón</span>
+                                <span class="sabor">☕ Café</span>
+                                <span class="sabor">🥭 Mango</span>
+                                <span class="sabor">🍓 Fresas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="postre-horizontal-card">
+                    <div class="postre-horizontal-image">
+                        <img src="flin.jpg" alt="Flan Casero DulceVipe" loading="lazy">
+                    </div>
+                    <div class="postre-horizontal-content">
+                        <h3>Flan Casero</h3>
+                        <p class="postre-price">Desde Bs. 15</p>
+                        <p class="postre-description">Nuestro flan casero es preparado con la receta tradicional,
+                            utilizando huevos frescos, leche de calidad y caramelo hecho en casa. Su textura cremosa y
+                            suave se derrite en tu boca, ofreciendo un sabor auténtico y nostálgico.</p>
+                        <div class="sabores-section">
+                            <h4>Variedad de Sabores:</h4>
+                            <div class="sabores-list">
+                                <span class="sabor">🍮 Vainilla</span>
+                                <span class="sabor">🥥 Coco</span>
+                                <span class="sabor">🥛 Leche condensada</span>
+                                <span class="sabor">🍊 Naranja</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>¿Te gustó algún producto?</h2>
+            <p>Realiza tu pedido ahora y disfruta de nuestros deliciosos postres</p>
+            <a href="contacto.html" class="cta-button">Hacer Pedido</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo.jpg" alt="DulceVipe" class="footer-logo-img">
+                    </div>
+                    <p>Los mejores postres artesanales de Bolivia</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-phone"></i> 67219778 - 74135860</p>
+                    <p><i class="fas fa-envelope"></i> dulcevipe@.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1QHrqKQ5Kx/" target="_blank"><i
+                                class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/_dulcevipe_?igsh=NnY4ODF5ZGhrNDBq" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@_dulcevipe_?_r=1&_t=ZM-910o2hygPXQ" target="_blank"><i
+                                class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DulceVipe. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="navigation-fix.js"></script>
+    <script src="force-images.js"></script>
+    <script>
+        // Products Hero Slider Variables
+        let currentProductsSlide = 0;
+        let productsSlideInterval;
+        const productsSlides = document.querySelectorAll('.products-hero-slide');
+        const productsIndicators = document.querySelectorAll('.products-indicator');
+        const totalProductsSlides = productsSlides.length;
+
+        // Products Hero Slider Functions
+        function showProductsSlide(index) {
+            // Remove active class from all slides and indicators
+            productsSlides.forEach(slide => slide.classList.remove('active'));
+            productsIndicators.forEach(indicator => indicator.classList.remove('active'));
+
+            // Add active class to current slide and indicator
+            if (productsSlides[index]) productsSlides[index].classList.add('active');
+            if (productsIndicators[index]) productsIndicators[index].classList.add('active');
+
+            currentProductsSlide = index;
+        }
+
+        function nextProductsSlide() {
+            currentProductsSlide = (currentProductsSlide + 1) % totalProductsSlides;
+            showProductsSlide(currentProductsSlide);
+        }
+
+        function prevProductsSlide() {
+            currentProductsSlide = (currentProductsSlide - 1 + totalProductsSlides) % totalProductsSlides;
+            showProductsSlide(currentProductsSlide);
+        }
+
+        function changeProductsSlide(direction) {
+            if (direction === 1) {
+                nextProductsSlide();
+            } else {
+                prevProductsSlide();
+            }
+
+            // Reset auto-slide timer
+            clearInterval(productsSlideInterval);
+            startProductsAutoSlide();
+        }
+
+        function startProductsAutoSlide() {
+            productsSlideInterval = setInterval(nextProductsSlide, 5000); // Change slide every 5 seconds
+        }
+
+        function stopProductsAutoSlide() {
+            clearInterval(productsSlideInterval);
+        }
+
+        // Make function global for onclick handlers
+        window.changeProductsSlide = changeProductsSlide;
+
+        // Initialize products page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize products hero slider
+            if (productsSlides.length > 0) {
+                showProductsSlide(0);
+                startProductsAutoSlide();
+
+                // Add click events to indicators
+                productsIndicators.forEach((indicator, index) => {
+                    indicator.addEventListener('click', () => {
+                        showProductsSlide(index);
+                        clearInterval(productsSlideInterval);
+                        startProductsAutoSlide();
+                    });
+                });
+
+                // Pause auto-slide on hover
+                const productsHeroSection = document.querySelector('.products-hero');
+                if (productsHeroSection) {
+                    productsHeroSection.addEventListener('mouseenter', stopProductsAutoSlide);
+                    productsHeroSection.addEventListener('mouseleave', startProductsAutoSlide);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

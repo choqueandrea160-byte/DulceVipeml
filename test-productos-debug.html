@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Debug Productos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container" style="padding: 2rem;">
+        <h1>Debug - Productos Section</h1>
+        
+        <!-- Products Section -->
+        <section class="products-section">
+            <div class="container">
+                <h2>Todos Nuestros Productos</h2>
+                <p>Explora nuestra amplia variedad de postres artesanales</p>
+                
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">Todos</button>
+                    <button class="filter-btn" data-category="tortas">Tortas</button>
+                    <button class="filter-btn" data-category="queques">Queques</button>
+                    <button class="filter-btn" data-category="galletas">Galletas</button>
+                    <button class="filter-btn" data-category="empanadas">Empanadas</button>
+                    <button class="filter-btn" data-category="cromball">Cromball</button>
+                    <button class="filter-btn" data-category="cookies">Cookies</button>
+                    <button class="filter-btn" data-category="frios">Postres Fríos</button>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Test page loaded');
+            
+            // Verificar que el grid existe
+            const grid = document.getElementById('productsGrid');
+            console.log('Products grid encontrado:', !!grid);
+            
+            // Verificar que los filtros existen
+            const filters = document.querySelectorAll('.filter-btn');
+            console.log('Filtros encontrados:', filters.length);
+            
+            // Llamar a displayProducts manualmente
+            console.log('Llamando a displayProducts...');
+            displayProducts();
+            
+            // Verificar después de un momento
+            setTimeout(() => {
+                console.log('Contenido del grid:', grid ? grid.innerHTML.length : 'Grid no encontrado');
+                console.log('Número de tarjetas:', grid ? grid.children.length : 0);
+                
+                if (grid && grid.children.length === 0) {
+                    console.error('¡No se cargaron productos!');
+                    
+                    // Intentar cargar manualmente
+                    const products = db.getProducts();
+                    console.log('Productos en DB:', products.length);
+                    
+                    if (products.length > 0) {
+                        console.log('Primer producto:', products[0]);
+                    }
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
